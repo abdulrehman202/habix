@@ -49,6 +49,7 @@ class UserAuthRepositoryImp implements UserAuthRepository{
      try{
       bool success = await _userAuthRemoteDataSource.logOut();
       await addDataToLocalStorage('token', '');
+      await addDataToLocalStorage('refreshToken', '');
       await addDataToLocalStorage('email', '');
       return Result.ok(success);
     }

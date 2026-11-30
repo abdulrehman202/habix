@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:habix/utilities/storage.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -88,6 +89,7 @@ class NotificationService {
   Future<void> registerDevice() async {
     try{
     final token = await _messaging.getToken();
+      await addDataToLocalStorage('fcmToken', token??'');
     if (token != null) await _sendTokenToBackend(token);
     }
     catch(_){}
@@ -97,6 +99,7 @@ class NotificationService {
   Future<void> unregisterDevice() async {
     try{
     final token = await _messaging.getToken();
+      await addDataToLocalStorage('fcmToken', '');
     if (token != null) {
       await _dio.delete('/devices', data: {'token': token});
     }
